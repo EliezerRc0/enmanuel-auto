@@ -1,6 +1,6 @@
 # Enmanuel Auto Miami
 
-Aplicación web para un negocio de venta de vehículos. El sitio público permite explorar el inventario, filtrar vehículos y consultar sus fichas y galerías. El panel privado incluye un resumen comercial y gestión de inventario. La API también permite captar consultas, gestionar citas y registrar ventas.
+Aplicación web para un negocio de venta de vehículos. El sitio público permite explorar el inventario, consultar vehículos y solicitar citas. El panel privado conecta inventario, agenda, contactos, ventas y gestión del equipo. El portal de colaboradores permite registrar referidos, proponer horarios y consultar bonificaciones aprobadas o pagadas.
 
 ## Estructura
 
@@ -24,6 +24,10 @@ npm run dev
 Abre la dirección que muestra Vite. En desarrollo, Vite redirige las peticiones de la API, la sesión y las fotos a Laravel en `http://localhost:8000`.
 
 El repositorio padre fija la revisión de cada submódulo. El [flujo de Git](AGENTS.md) describe cómo registrar los cambios por funcionalidad.
+
+## Portal de colaboradores
+
+Aplica las migraciones del backend. Desde el panel, abre **Colaboradores** y crea una cuenta asociada a un concesionario. Al iniciar sesión, esa cuenta abre el portal. Administración puede revisar los referidos, agendar visitas y registrar bonificaciones en las ventas atribuidas. [Contrato de la API](backend/docs/api.md#colaboradores-y-referidos)
 
 ## Skills de arquitectura y refactorización
 
