@@ -30,3 +30,7 @@ El repositorio padre fija la revisión de cada submódulo. El [flujo de Git](AGE
 Abre Claude Code o Codex desde la raíz del proyecto para usar las cinco skills de Refactoring.Guru. Claude Code usa el [paquete de `.claude`](.claude/README.md) y Codex lo carga mediante las entradas de [`.agents/skills`](.agents/skills/). Las skills pueden analizar el backend y el frontend desde la misma sesión.
 
 Para validar el paquete, ejecuta `bash .claude/tools/validate-skills.sh` desde la raíz. En Windows, puedes usar Git Bash.
+
+## Skills de React
+
+Abre Claude Code o Codex desde `frontend/` para usar las seis skills específicas de React con la estructura React + Vite del proyecto. Consulta el [catálogo y los comandos de validación](frontend/.claude/README.md).
