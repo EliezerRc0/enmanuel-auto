@@ -24,3 +24,9 @@ npm run dev
 Abre la dirección que muestra Vite. En desarrollo, Vite redirige las peticiones de la API, la sesión y las fotos a Laravel en `http://localhost:8000`.
 
 El repositorio padre fija la revisión de cada submódulo. El [flujo de Git](AGENTS.md) describe cómo registrar los cambios por funcionalidad.
+
+## Skills de arquitectura y refactorización
+
+Abre Claude Code o Codex desde la raíz del proyecto para usar las cinco skills de Refactoring.Guru. Claude Code usa el [paquete de `.claude`](.claude/README.md) y Codex lo carga mediante las entradas de [`.agents/skills`](.agents/skills/). Las skills pueden analizar el backend y el frontend desde la misma sesión.
+
+Para validar el paquete, ejecuta `bash .claude/tools/validate-skills.sh` desde la raíz. En Windows, puedes usar Git Bash.

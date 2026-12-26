@@ -1,0 +1,9 @@
+{
+  "name": "fixture-mini",
+  "version": "0.1.0",
+  "main": "src/index.ts",
+  "scripts": {
+    "test": "echo no tests"
+  },
+  "dependencies": {}
+}
