@@ -1,0 +1,96 @@
+# Free test environment on Render: the storefront, the API and PostgreSQL.
+#
+# The browser only talks to the storefront, which forwards the API paths, so
+# the session cookies belong to one domain. If Render assigns a different
+# address to a service, update the addresses below.
+databases:
+  - name: enmanuel-auto-db
+    plan: free
+    region: virginia
+    postgresMajorVersion: "17"
+
+services:
+  - type: web
+    name: enmanuel-auto-api
+    runtime: docker
+    plan: free
+    region: virginia
+    repo: https://github.com/EliezerRc0/enmanuel-auto-backend
+    branch: develop
+    dockerfilePath: ./Dockerfile.production
+    healthCheckPath: /up
+    envVars:
+      - key: APP_NAME
+        value: Enmanuel Auto Miami
+      # Demonstration data and MAIL_ALWAYS_TO only work outside production.
+      - key: APP_ENV
+        value: staging
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_KEY
+        generateValue: true
+      - key: APP_URL
+        value: https://enmanuel-auto.onrender.com
+      - key: APP_FRONTEND_URL
+        value: https://enmanuel-auto.onrender.com
+      - key: SANCTUM_STATEFUL_DOMAINS
+        value: enmanuel-auto.onrender.com
+      - key: SESSION_SECURE_COOKIE
+        value: "true"
+      - key: TRUSTED_PROXIES
+        value: "*"
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: LOG_LEVEL
+        value: info
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_URL
+        fromDatabase:
+          name: enmanuel-auto-db
+          property: connectionString
+      - key: SESSION_DRIVER
+        value: database
+      - key: CACHE_STORE
+        value: database
+      - key: QUEUE_CONNECTION
+        value: database
+      - key: MAIL_MAILER
+        value: brevo
+      - key: MAIL_FROM_NAME
+        value: Enmanuel Auto Miami
+      # Render asks for these values when the Blueprint is created.
+      - key: BREVO_API_KEY
+        sync: false
+      - key: MAIL_FROM_ADDRESS
+        sync: false
+      - key: MAIL_ALWAYS_TO
+        sync: false
+      - key: DEMO_PASSWORD
+        sync: false
+      - key: DEMO_WHATSAPP_NUMBER
+        sync: false
+
+  - type: web
+    name: enmanuel-auto
+    runtime: static
+    repo: https://github.com/EliezerRc0/enmanuel-auto-frontend
+    branch: develop
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+    routes:
+      - type: rewrite
+        source: /api/*
+        destination: https://enmanuel-auto-api.onrender.com/api/*
+      - type: rewrite
+        source: /sanctum/*
+        destination: https://enmanuel-auto-api.onrender.com/sanctum/*
+      - type: rewrite
+        source: /storage/*
+        destination: https://enmanuel-auto-api.onrender.com/storage/*
+      - type: rewrite
+        source: /*
+        destination: /index.html
